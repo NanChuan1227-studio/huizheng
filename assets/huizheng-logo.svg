@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <title>绘证</title>
+  <rect x="2" y="2" width="44" height="44" rx="15" fill="#5650D8"/>
+  <path d="M33 15c-5-5-15-4-19 2-4 6-2 15 5 18 4 2 9 1 12-2" stroke="#F7F3FF" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="m34 14 3 3-11 14-7 2 1-7 14-12Z" fill="#E4EDB9"/>
+  <path d="m20 26 6 5-7 2 1-7Z" fill="#FFF"/>
+  <path d="m29.5 18 3.5 3" stroke="#5650D8" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
