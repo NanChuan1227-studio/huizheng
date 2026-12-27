@@ -13,7 +13,10 @@ function renderMethodList(){
   if(!matches.some(m=>m.id===selectedMethodId))selectedMethodId=matches[0]?.id||null;
   for(const m of matches){
     const b=methodElement('button',undefined,'method-list-item');b.type='button';b.dataset.methodId=m.id;b.setAttribute('aria-pressed',String(m.id===selectedMethodId));
-    b.append(methodElement('strong',m.title),methodElement('span',m.summary,'method-list-summary'));
+    const visual=methodElement('span',undefined,'method-visual');visual.setAttribute('aria-hidden','true');
+    if(METHOD_EXAMPLES[m.id]){const svg=createMethodExampleSvg(METHOD_EXAMPLES[m.id]);svg.removeAttribute('role');svg.removeAttribute('aria-label');svg.querySelectorAll('text').forEach(t=>t.remove());visual.append(svg);}
+    else{const names={'光影与空间':'perspective','结构与线条':'brush','细节与材质':'palette','来源与过程':'timeline','判断与反证':'comparison'};visual.append(iconElement(names[m.category]||'detail'));}
+    const copy=methodElement('span',undefined,'method-item-copy');copy.append(methodElement('strong',m.title),methodElement('span',m.summary,'method-list-summary'));b.append(visual,copy);
     b.onclick=()=>{selectedMethodId=m.id;renderMethodList();showMethodView('article');$('methodArticle').scrollTop=0;$('methodArticle').focus({preventScroll:true});};list.append(b);
   }
   if(!matches.length)list.append(methodElement('p','没搜到，换个关键词试试。','muted'));

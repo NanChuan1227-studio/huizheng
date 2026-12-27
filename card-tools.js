@@ -2,14 +2,14 @@
 // The report and thumbnail both render directly from the original image pixels.
 function drawCropBox(context,rect,crop){
   const x=rect.x+crop.x*rect.w,y=rect.y+crop.y*rect.h,w=crop.w*rect.w,h=crop.h*rect.h;
-  context.save();context.strokeStyle='#fff';context.lineWidth=6;context.strokeRect(x,y,w,h);context.strokeStyle='#5650d8';context.lineWidth=3;context.strokeRect(x,y,w,h);context.restore();
+  context.save();context.strokeStyle='#fff';context.lineWidth=6;context.strokeRect(x,y,w,h);context.strokeStyle='#365b49';context.lineWidth=3;context.strokeRect(x,y,w,h);context.restore();
 }
 let cropEditing=null;
 function validCrop(c,image){return c&&Object.values(c).every(Number.isFinite)&&c.x>=0&&c.y>=0&&c.w*image.width>=1&&c.h*image.height>=1&&c.x+c.w<=1+1e-9&&c.y+c.h<=1+1e-9;}
 function cropPointer(e){const b=$('cropCanvas').getBoundingClientRect(),r=cropEditing.rect;return{x:Math.max(0,Math.min(1,((e.clientX-b.left)*900/b.width-r.x)/r.w)),y:Math.max(0,Math.min(1,((e.clientY-b.top)*420/b.height-r.y)/r.h))};}
 function paintCropEditor(syncFields=true){
-  if(!cropEditing)return;const {image,rect,draft}=cropEditing,context=$('cropCanvas').getContext('2d');context.clearRect(0,0,900,420);context.fillStyle='#efedf5';context.fillRect(0,0,900,420);context.drawImage(image,rect.x,rect.y,rect.w,rect.h);
-  const valid=validCrop(draft,image);if(valid){context.fillStyle='#5650d81a';context.fillRect(rect.x+draft.x*rect.w,rect.y+draft.y*rect.h,draft.w*rect.w,draft.h*rect.h);drawCropBox(context,rect,draft);}
+  if(!cropEditing)return;const {image,rect,draft}=cropEditing,context=$('cropCanvas').getContext('2d');context.clearRect(0,0,900,420);context.fillStyle='#f0f3ec';context.fillRect(0,0,900,420);context.drawImage(image,rect.x,rect.y,rect.w,rect.h);
+  const valid=validCrop(draft,image);if(valid){context.fillStyle='#365b491a';context.fillRect(rect.x+draft.x*rect.w,rect.y+draft.y*rect.h,draft.w*rect.w,draft.h*rect.h);drawCropBox(context,rect,draft);}
   if(syncFields)for(const key of ['x','y','w','h'])$('crop-'+key).value=String(Math.round(draft[key]*10000)/100);
   $('applyCrop').disabled=!valid;$('cropError').textContent=valid?'':'请框选至少 1 × 1 原图像素，且选区须完整位于图片内。';
 }
